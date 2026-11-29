@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
 ### Added
 
 - First version of the Texecom integration, created from the Gladys JavaScript template.
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
 
 - The example devices, weather provider, scene action, scene trigger and dashboard widget of the template.
 
-[Unreleased]: https://github.com/prohand/gladys-texecom/commits/main
+[Unreleased]: https://github.com/prohand/gladys-texecom/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-texecom/releases/tag/v1.1.0
