@@ -3,177 +3,146 @@
   "type": "device",
   "name": "Texecom",
   "description": {
-    "en": "Centrales Texecom",
-    "fr": "Intégration Texecom pour Gladys Assistant.",
-    "de": "Texecom-Integration für Gladys Assistant.",
-    "es": "Integración de Texecom para Gladys Assistant."
+    "en": "Monitor the zones and areas of your Texecom Premier alarm panel, locally.",
+    "fr": "Suivez en local les zones et secteurs de votre centrale d'alarme Texecom Premier.",
+    "de": "Zonen und Bereiche Ihrer Texecom-Premier-Alarmzentrale lokal überwachen.",
+    "es": "Supervise en local las zonas y áreas de su central de alarma Texecom Premier."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-texecom:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-texecom/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration talks to the panel through a ComIP or SmartCom module, on your local network. Ask your installer to set the communication port of the module to \"Crestron System\", then enter its IP address below.",
+        "fr": "L'intégration dialogue avec la centrale via un module ComIP ou SmartCom, sur votre réseau local. Demandez à votre installateur de régler le port de communication du module sur « Crestron System », puis saisissez son adresse IP ci-dessous.",
+        "de": "Die Integration spricht mit der Zentrale über ein ComIP- oder SmartCom-Modul in Ihrem lokalen Netzwerk. Lassen Sie den Kommunikationsport des Moduls von Ihrem Errichter auf „Crestron System“ stellen und geben Sie dann unten seine IP-Adresse ein.",
+        "es": "La integración se comunica con la central a través de un módulo ComIP o SmartCom, en su red local. Pida a su instalador que configure el puerto de comunicación del módulo en «Crestron System» y luego introduzca su dirección IP abajo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/prohand/gladys-texecom/blob/main/docs/en.md",
+          "label": {
+            "en": "Documentation",
+            "fr": "Documentation",
+            "de": "Dokumentation",
+            "es": "Documentación"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Module IP address",
+        "fr": "Adresse IP du module",
+        "de": "IP-Adresse des Moduls",
+        "es": "Dirección IP del módulo"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address (or host name) of the ComIP or SmartCom module. Give it a fixed address in your router.",
+        "fr": "Adresse IP (ou nom d'hôte) du module ComIP ou SmartCom. Fixez-la dans votre box ou votre routeur.",
+        "de": "IP-Adresse (oder Hostname) des ComIP- oder SmartCom-Moduls. Vergeben Sie ihm im Router eine feste Adresse.",
+        "es": "Dirección IP (o nombre de host) del módulo ComIP o SmartCom. Asígnele una dirección fija en su router."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "TCP port of the module (10001 by default on a ComIP).",
+        "fr": "Port TCP du module (10001 par défaut sur un ComIP).",
+        "de": "TCP-Port des Moduls (standardmäßig 10001 bei einem ComIP).",
+        "es": "Puerto TCP del módulo (10001 por defecto en un ComIP)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 10001,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "areas",
+      "type": "string",
+      "label": {
+        "en": "Areas",
+        "fr": "Secteurs",
+        "de": "Bereiche",
+        "es": "Áreas"
+      },
+      "description": {
+        "en": "Areas to follow, separated by commas: the area number, optionally followed by a name.",
+        "fr": "Secteurs à suivre, séparés par des virgules : le numéro du secteur, suivi éventuellement de son nom.",
+        "de": "Zu verfolgende Bereiche, durch Kommas getrennt: die Bereichsnummer, optional gefolgt von einem Namen.",
+        "es": "Áreas a seguir, separadas por comas: el número del área, seguido opcionalmente de un nombre."
+      },
+      "placeholder": {
+        "en": "e.g. 1:House, 2:Garage",
+        "fr": "ex. 1:Maison, 2:Garage",
+        "de": "z. B. 1:Haus, 2:Garage",
+        "es": "p. ej. 1:Casa, 2:Garaje"
+      },
+      "required": false,
+      "default": "1"
+    },
+    {
+      "key": "zones",
+      "type": "string",
+      "label": {
+        "en": "Zones",
+        "fr": "Zones",
+        "de": "Zonen",
+        "es": "Zonas"
+      },
+      "description": {
+        "en": "Zones to follow, separated by commas: number:name:type, the type being motion, opening, smoke, leak or vibration (motion by default).",
+        "fr": "Zones à suivre, séparées par des virgules : numéro:nom:type, le type étant motion, opening, smoke, leak ou vibration (motion par défaut).",
+        "de": "Zu verfolgende Zonen, durch Kommas getrennt: Nummer:Name:Typ, mit dem Typ motion, opening, smoke, leak oder vibration (standardmäßig motion).",
+        "es": "Zonas a seguir, separadas por comas: número:nombre:tipo, siendo el tipo motion, opening, smoke, leak o vibration (motion por defecto)."
+      },
+      "placeholder": {
+        "en": "e.g. 1:Front door:opening, 2:Hall:motion, 3:Kitchen:smoke",
+        "fr": "ex. 1:Porte d’entrée:opening, 2:Couloir:motion, 3:Cuisine:smoke",
+        "de": "z. B. 1:Haustür:opening, 2:Flur:motion, 3:Küche:smoke",
+        "es": "p. ej. 1:Puerta principal:opening, 2:Pasillo:motion, 3:Cocina:smoke"
+      },
+      "required": false
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
-    {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
     }
   ]
 }

@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Texecom integration, created from the Gladys JavaScript template.
+- Local connection to Texecom Premier / Premier Elite panels through a ComIP or SmartCom module set to "Crestron System" (TCP, port 10001 by default), with automatic reconnection and a connection status shown in Gladys.
+- Areas as devices: armed, intruder alarm and detailed status (disarmed, arming, armed, entry, alarm), refreshed every minute.
+- Zones as devices: motion, opening, smoke, leak or vibration detection, and tamper, updated in real time.
+- "Test the connection" action, reporting whether the panel answers and which areas are armed.
+- User documentation in English, French, German and Spanish, and a cover image drawn for the integration.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+
+### Removed
+
+- The example devices, weather provider, scene action, scene trigger and dashboard widget of the template.
 
 [Unreleased]: https://github.com/prohand/gladys-texecom/commits/main

@@ -1,8 +1,6 @@
 # Texecom
 
-Centrales Texecom
-
-_Intégration Texecom pour Gladys Assistant._
+Follow a Texecom Premier / Premier Elite alarm panel in Gladys, locally: zones (motion, opening, smoke, leak, vibration, tamper) and areas (armed, alarm, status), in real time, through a ComIP or SmartCom module set to the Crestron protocol. Monitoring only, like the Home Assistant Texecom integration.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

@@ -1,33 +1,60 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeConfig, DEFAULT_CONFIG } from '../src/config.js';
+import { normalizeConfig, parseAreas, parseZones, DEFAULT_CONFIG } from '../src/config.js';
 
 test('normalizeConfig returns the defaults when called with no argument', () => {
-  assert.deepEqual(normalizeConfig(), DEFAULT_CONFIG);
+  const config = normalizeConfig();
+  assert.equal(config.host, DEFAULT_CONFIG.host);
+  assert.equal(config.port, DEFAULT_CONFIG.port);
+  assert.deepEqual(config.areaList, [{ number: 1, name: 'Area 1' }]);
+  assert.deepEqual(config.zoneList, []);
 });
 
-test('normalizeConfig keeps user values over the defaults', () => {
-  const config = normalizeConfig({ latitude: 45.5, longitude: -73.6, unit: 'fahrenheit' });
-  assert.equal(config.latitude, 45.5);
-  assert.equal(config.longitude, -73.6);
-  assert.equal(config.unit, 'fahrenheit');
+test('normalizeConfig trims the host and coerces a port typed as text', () => {
+  const config = normalizeConfig({ host: ' 192.168.1.50 ', port: '10002' });
+  assert.equal(config.host, '192.168.1.50');
+  assert.equal(config.port, 10002);
 });
 
-test('normalizeConfig coerces numeric strings coming from a form', () => {
-  const config = normalizeConfig({ latitude: '48.8', longitude: '2.3', poll_frequency: '600' });
-  assert.equal(config.latitude, 48.8);
-  assert.equal(config.longitude, 2.3);
-  assert.equal(config.poll_frequency, 600);
-  assert.equal(typeof config.poll_frequency, 'number');
+test('normalizeConfig falls back to the factory port for an invalid one', () => {
+  for (const port of ['abc', 0, 70000, 12.5]) {
+    assert.equal(normalizeConfig({ port }).port, 10001, `port ${port}`);
+  }
 });
 
-test('normalizeConfig falls back to the default for a missing numeric field', () => {
-  const config = normalizeConfig({ unit: 'celsius' });
-  assert.equal(config.poll_frequency, DEFAULT_CONFIG.poll_frequency);
+test('parseZones reads number, name and type', () => {
+  assert.deepEqual(parseZones('1:Front door:opening, 2:Hall:motion; 3:Kitchen:smoke'), [
+    { number: 1, name: 'Front door', type: 'opening' },
+    { number: 2, name: 'Hall', type: 'motion' },
+    { number: 3, name: 'Kitchen', type: 'smoke' },
+  ]);
 });
 
-test('GLADYS_PREFER_LOCAL defaults to true and only an explicit false disables it', () => {
-  assert.equal(normalizeConfig().GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: true }).GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: false }).GLADYS_PREFER_LOCAL, false);
+test('parseZones fills a missing name or type', () => {
+  assert.deepEqual(parseZones('4\n5:Garage\n6:leak'), [
+    { number: 4, name: 'Zone 4', type: 'motion' },
+    { number: 5, name: 'Garage', type: 'motion' },
+    { number: 6, name: 'Zone 6', type: 'leak' },
+  ]);
+});
+
+test('parseZones is case-insensitive on the type and keeps colons in names', () => {
+  assert.deepEqual(parseZones('7:Shed: back door:OPENING'), [
+    { number: 7, name: 'Shed: back door', type: 'opening' },
+  ]);
+});
+
+test('parseZones drops invalid numbers and duplicates', () => {
+  assert.deepEqual(parseZones('0:Bad, x:Bad, 641:Bad, 2:First, 2:Second, ,'), [
+    { number: 2, name: 'First', type: 'motion' },
+  ]);
+});
+
+test('parseAreas reads number and name', () => {
+  assert.deepEqual(parseAreas('1:House, 2:Garage, 3'), [
+    { number: 1, name: 'House' },
+    { number: 2, name: 'Garage' },
+    { number: 3, name: 'Area 3' },
+  ]);
+  assert.deepEqual(parseAreas('65, 0, nope'), []);
 });
