@@ -32,15 +32,15 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
-src/scenes.js                     scene action handlers (manifest `scene_actions`)
-src/widgets.js                    dashboard widget handlers (manifest `widgets`)
-src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
+src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults), zones/areas list parsing
+src/protocol.js                   Texecom Crestron protocol: line decoding, commands
+src/client.js                     TCP client of the ComIP/SmartCom: lines, keepalive, reconnection
+src/panel.js                      panel link: messages -> Gladys states, connection status, test action
+src/devices/index.js              registry: discovery payload + panel message -> states
+src/devices/zone.js, area.js      one device type per file
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/en.md, fr.md, de.md, es.md   user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake socket
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

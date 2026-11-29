@@ -1,6 +1,12 @@
 # Texecom
 
-Intégration Texecom pour Gladys Assistant.
+Suivez votre centrale d'alarme Texecom Premier / Premier Elite dans Gladys, sur votre réseau local : les zones (détecteurs) et la mise en service des secteurs, en temps réel. Pas de cloud, pas de compte.
+
+## Prérequis
+
+- Une centrale Texecom Premier ou Premier Elite équipée d'un module **ComIP** ou **SmartCom** relié à votre réseau.
+- Le port de communication du module réglé sur **Crestron System** (menu installateur de la centrale, en général fait par votre installateur). Un SmartCom déjà utilisé par l'application Texecom Connect ne peut pas servir Gladys en même temps.
+- Une adresse IP fixe pour le module (réservation DHCP dans votre box ou votre routeur).
 
 ## Installation
 
@@ -10,11 +16,28 @@ Intégration Texecom pour Gladys Assistant.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration** de l'intégration :
 
-## Utilisation
+- **Adresse IP du module** : l'adresse du ComIP / SmartCom, par exemple `192.168.1.50`.
+- **Port** : `10001` par défaut sur un ComIP.
+- **Secteurs** : les secteurs à suivre, séparés par des virgules, sous la forme `numéro:nom`, par exemple `1:Maison, 2:Garage`.
+- **Zones** : les zones à suivre, sous la forme `numéro:nom:type`, par exemple `1:Porte d'entrée:opening, 2:Couloir:motion, 3:Cuisine:smoke`. Le type vaut `motion` (mouvement), `opening` (ouverture), `smoke` (fumée), `leak` (fuite d'eau) ou `vibration` ; `motion` s'il est omis.
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+La centrale n'envoie que des numéros : les noms et types saisis ici sont ceux qu'affiche Gladys. Enregistrez, puis cliquez sur **Tester la connexion** : l'intégration indique si la centrale répond et quels secteurs sont armés.
+
+## Appareils
+
+Ouvrez l'onglet **Découverte** et ajoutez les appareils :
+
+- **Secteur** : _Armed_ (1 quand il est armé, y compris pendant la temporisation d'entrée et l'alarme), _Intruder alarm_ (1 pendant une alarme) et _Status_, un texte parmi `disarmed` (désarmé), `arming` (temporisation de sortie), `armed` (armé), `entry` (temporisation d'entrée) et `alarm` (alarme).
+- **Zone** : la détection (mouvement, fumée, fuite, vibration : 1 en cas de détection ; ouverture : 1 fermé, 0 ouvert) et _Tamper_ (1 en cas d'autoprotection).
+
+Toutes les valeurs sont en lecture seule et mises à jour dès que la centrale signale un changement : utilisez-les dans vos scènes (« quand le secteur Maison passe en alarme, allumer toutes les lumières »). Une zone affiche sa première valeur à son premier changement après la connexion.
+
+## Limites
+
+- Supervision uniquement : l'armement et le désarmement depuis Gladys ne sont pas pris en charge (comme l'intégration Home Assistant).
+- Le ComIP ne sert qu'un client à la fois.
 
 ## Aide
 

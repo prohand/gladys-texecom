@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1b33"/>
+      <stop offset="1" stop-color="#14427a"/>
+    </linearGradient>
+    <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fe3ff"/>
+      <stop offset="1" stop-color="#5cc2ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+    <g transform="translate(-50 0)">
+    <!-- Keypad of the alarm panel -->
+    <rect x="128" y="112" width="234" height="330" rx="26" fill="#eef3f9"/>
+    <rect x="128" y="112" width="234" height="330" rx="26" fill="none" stroke="#7fb4e6" stroke-width="4"/>
+    <rect x="154" y="140" width="182" height="82" rx="10" fill="url(#lcd)"/>
+    <text x="170" y="174" font-size="20" font-weight="700" fill="#0a2a4d">AREA 1</text>
+    <text x="170" y="204" font-size="20" font-weight="700" fill="#0a2a4d">ARMED</text>
+    <circle cx="316" cy="166" r="9" fill="#2f8f5b"/>
+    <rect x="158" y="250" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="181" y="274" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text><rect x="216" y="250" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="239" y="274" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text><rect x="274" y="250" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="297" y="274" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text><rect x="158" y="296" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="181" y="320" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text><rect x="216" y="296" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="239" y="320" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">5</text><rect x="274" y="296" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="297" y="320" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">6</text><rect x="158" y="342" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="181" y="366" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">7</text><rect x="216" y="342" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="239" y="366" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">8</text><rect x="274" y="342" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="297" y="366" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">9</text><rect x="158" y="388" width="46" height="34" rx="8" fill="#b3343a"/><text x="181" y="412" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">✕</text><rect x="216" y="388" width="46" height="34" rx="8" fill="#1d4f8f"/><text x="239" y="412" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">0</text><rect x="274" y="388" width="46" height="34" rx="8" fill="#2f8f5b"/><text x="297" y="412" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+    <!-- Radio waves: the panel talks to Gladys -->
+    <g fill="none" stroke="#5cc2ef" stroke-width="10" stroke-linecap="round">
+      <path d="M392 236 a42 42 0 0 1 0 64"/>
+      <path d="M414 212 a76 76 0 0 1 0 112"/>
+    </g>
+    </g>
+    <!-- Name -->
+    <text x="410" y="262" font-size="70" font-weight="700" fill="#ffffff">Texecom</text>
+    <rect x="412" y="286" width="300" height="6" rx="3" fill="#5cc2ef"/>
+    <text x="412" y="334" font-size="25" fill="#cfe3f7">Alarm panels</text>
+    <text x="412" y="368" font-size="25" fill="#cfe3f7">for Gladys Assistant</text>
+  </g>
+</svg>
