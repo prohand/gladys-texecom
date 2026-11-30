@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-30
+
+- Maintenance release, no functional change.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
@@ -46,7 +50,8 @@ the notes of the version's GitHub Release.
 
 - The example devices, weather provider, scene action, scene trigger and dashboard widget of the template.
 
-[Unreleased]: https://github.com/prohand/gladys-texecom/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-texecom/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/prohand/gladys-texecom/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/prohand/gladys-texecom/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/prohand/gladys-texecom/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/prohand/gladys-texecom/releases/tag/v1.1.0

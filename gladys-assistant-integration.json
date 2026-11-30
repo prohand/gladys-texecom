@@ -8,8 +8,8 @@
     "de": "Zonen und Bereiche Ihrer Texecom-Premier-Alarmzentrale lokal überwachen.",
     "es": "Supervise en local las zonas y áreas de su central de alarma Texecom Premier."
   },
-  "version": "1.3.0",
-  "docker_image": "ghcr.io/prohand/gladys-texecom:1.3.0",
+  "version": "1.4.0",
+  "docker_image": "ghcr.io/prohand/gladys-texecom:1.4.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-texecom/main/cover.png",
   "categories": ["security"],
