@@ -15,7 +15,7 @@
 //   "X0010    area 001 arming (exit delay running)
 //   "E0010    area 001 in entry delay
 //   "L0010    area 001 in alarm (intruder)
-//   "U0012    user 2 logged in with a code ("T..." with a tag)
+//   "U0012    user 001 identified with a code ("T..." with a tag)
 //   "YNNN     answer to ASTATUS: one Y (armed) or N (not armed) per area
 //   "<text>   anything else: the keypad screen (answer to LSTATUS)
 //

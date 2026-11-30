@@ -144,5 +144,605 @@
       },
       "timeout_seconds": 30
     }
+  ],
+  "scene_triggers": [
+    {
+      "key": "area_status_changed",
+      "label": {
+        "en": "Texecom area status changed",
+        "fr": "Statut d'un secteur Texecom modifié",
+        "de": "Texecom-Bereichsstatus geändert",
+        "es": "Estado de un área Texecom cambiado"
+      },
+      "description": {
+        "en": "An area is armed, disarmed, enters its exit or entry delay, or goes into alarm.",
+        "fr": "Un secteur est armé, désarmé, entre en temporisation de sortie ou d'entrée, ou passe en alarme.",
+        "de": "Ein Bereich wird scharf- oder unscharfgeschaltet, startet eine Aus- oder Eingangsverzögerung oder löst Alarm aus.",
+        "es": "Un área se arma, se desarma, entra en retardo de salida o de entrada, o pasa a alarma."
+      },
+      "fields": [
+        {
+          "key": "area",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Area",
+            "fr": "Secteur",
+            "de": "Bereich",
+            "es": "Área"
+          },
+          "description": {
+            "en": "Pick an area device; leave empty for any area.",
+            "fr": "Choisissez un appareil secteur ; laissez vide pour tous les secteurs.",
+            "de": "Wählen Sie ein Bereichsgerät; leer lassen für alle Bereiche.",
+            "es": "Elija un dispositivo de área; déjelo vacío para cualquier área."
+          }
+        },
+        {
+          "key": "status",
+          "type": "multi_select",
+          "label": {
+            "en": "New status",
+            "fr": "Nouveau statut",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
+          "options": [
+            {
+              "value": "disarmed",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmé",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
+            },
+            {
+              "value": "arming",
+              "label": {
+                "en": "Exit delay",
+                "fr": "Temporisation de sortie",
+                "de": "Ausgangsverzögerung",
+                "es": "Retardo de salida"
+              }
+            },
+            {
+              "value": "armed",
+              "label": {
+                "en": "Armed",
+                "fr": "Armé",
+                "de": "Scharf",
+                "es": "Armada"
+              }
+            },
+            {
+              "value": "entry",
+              "label": {
+                "en": "Entry delay",
+                "fr": "Temporisation d'entrée",
+                "de": "Eingangsverzögerung",
+                "es": "Retardo de entrada"
+              }
+            },
+            {
+              "value": "alarm",
+              "label": {
+                "en": "Alarm",
+                "fr": "Alarme",
+                "de": "Alarm",
+                "es": "Alarma"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "area_name",
+          "type": "string",
+          "label": {
+            "en": "Area name",
+            "fr": "Nom du secteur",
+            "de": "Bereichsname",
+            "es": "Nombre del área"
+          }
+        },
+        {
+          "key": "area_number",
+          "type": "number",
+          "label": {
+            "en": "Area number",
+            "fr": "Numéro du secteur",
+            "de": "Bereichsnummer",
+            "es": "Número del área"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "New status",
+            "fr": "Nouveau statut",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_status",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "Statut précédent",
+            "de": "Vorheriger Status",
+            "es": "Estado anterior"
+          }
+        },
+        {
+          "key": "user",
+          "type": "number",
+          "label": {
+            "en": "User number",
+            "fr": "Numéro d'utilisateur",
+            "de": "Benutzernummer",
+            "es": "Número de usuario"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_triggered",
+      "label": {
+        "en": "Texecom alarm triggered",
+        "fr": "Alarme Texecom déclenchée",
+        "de": "Texecom-Alarm ausgelöst",
+        "es": "Alarma Texecom disparada"
+      },
+      "description": {
+        "en": "An area of the panel goes into intruder alarm.",
+        "fr": "Un secteur de la centrale passe en alarme intrusion.",
+        "de": "Ein Bereich der Zentrale löst Einbruchalarm aus.",
+        "es": "Un área de la central pasa a alarma de intrusión."
+      },
+      "fields": [
+        {
+          "key": "area",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Area",
+            "fr": "Secteur",
+            "de": "Bereich",
+            "es": "Área"
+          },
+          "description": {
+            "en": "Pick an area device; leave empty for any area.",
+            "fr": "Choisissez un appareil secteur ; laissez vide pour tous les secteurs.",
+            "de": "Wählen Sie ein Bereichsgerät; leer lassen für alle Bereiche.",
+            "es": "Elija un dispositivo de área; déjelo vacío para cualquier área."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "area_name",
+          "type": "string",
+          "label": {
+            "en": "Area name",
+            "fr": "Nom du secteur",
+            "de": "Bereichsname",
+            "es": "Nombre del área"
+          }
+        },
+        {
+          "key": "area_number",
+          "type": "number",
+          "label": {
+            "en": "Area number",
+            "fr": "Numéro du secteur",
+            "de": "Bereichsnummer",
+            "es": "Número del área"
+          }
+        }
+      ]
+    },
+    {
+      "key": "zone_changed",
+      "label": {
+        "en": "Texecom zone changed",
+        "fr": "Zone Texecom modifiée",
+        "de": "Texecom-Zone geändert",
+        "es": "Zona Texecom cambiada"
+      },
+      "description": {
+        "en": "A zone becomes active, returns to rest or reports a tamper.",
+        "fr": "Une zone détecte, revient au repos ou signale une autoprotection.",
+        "de": "Eine Zone wird aktiv, kehrt in Ruhe zurück oder meldet Sabotage.",
+        "es": "Una zona se activa, vuelve al reposo o señala un sabotaje."
+      },
+      "fields": [
+        {
+          "key": "zone",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "description": {
+            "en": "Pick a zone device; leave empty for any zone.",
+            "fr": "Choisissez un appareil zone ; laissez vide pour toutes les zones.",
+            "de": "Wählen Sie ein Zonengerät; leer lassen für alle Zonen.",
+            "es": "Elija un dispositivo de zona; déjelo vacío para cualquier zona."
+          }
+        },
+        {
+          "key": "status",
+          "type": "multi_select",
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "options": [
+            {
+              "value": "secure",
+              "label": {
+                "en": "Secure (at rest)",
+                "fr": "Au repos",
+                "de": "In Ruhe",
+                "es": "En reposo"
+              }
+            },
+            {
+              "value": "active",
+              "label": {
+                "en": "Active (detection)",
+                "fr": "Active (détection)",
+                "de": "Aktiv (Erkennung)",
+                "es": "Activa (detección)"
+              }
+            },
+            {
+              "value": "tamper",
+              "label": {
+                "en": "Tamper",
+                "fr": "Autoprotection",
+                "de": "Sabotage",
+                "es": "Sabotaje"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "zone_name",
+          "type": "string",
+          "label": {
+            "en": "Zone name",
+            "fr": "Nom de la zone",
+            "de": "Zonenname",
+            "es": "Nombre de la zona"
+          }
+        },
+        {
+          "key": "zone_number",
+          "type": "number",
+          "label": {
+            "en": "Zone number",
+            "fr": "Numéro de la zone",
+            "de": "Zonennummer",
+            "es": "Número de la zona"
+          }
+        },
+        {
+          "key": "zone_type",
+          "type": "string",
+          "label": {
+            "en": "Detector type",
+            "fr": "Type de détecteur",
+            "de": "Meldertyp",
+            "es": "Tipo de detector"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_status",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "État précédent",
+            "de": "Vorheriger Zustand",
+            "es": "Estado anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "user_identified",
+      "label": {
+        "en": "Texecom code or tag used",
+        "fr": "Code ou badge Texecom utilisé",
+        "de": "Texecom-Code oder -Tag benutzt",
+        "es": "Código o llave Texecom usados"
+      },
+      "description": {
+        "en": "A user is identified on a keypad, with a code or a proximity tag.",
+        "fr": "Un utilisateur s'identifie sur un clavier, par code ou par badge.",
+        "de": "Ein Benutzer meldet sich am Bedienteil mit Code oder Tag an.",
+        "es": "Un usuario se identifica en un teclado, con código o llave de proximidad."
+      },
+      "fields": [
+        {
+          "key": "user",
+          "type": "number",
+          "min": 0,
+          "max": 999,
+          "label": {
+            "en": "User number",
+            "fr": "Numéro d'utilisateur",
+            "de": "Benutzernummer",
+            "es": "Número de usuario"
+          },
+          "description": {
+            "en": "Leave empty for any user.",
+            "fr": "Laissez vide pour tous les utilisateurs.",
+            "de": "Leer lassen für alle Benutzer.",
+            "es": "Déjelo vacío para cualquier usuario."
+          }
+        },
+        {
+          "key": "method",
+          "type": "multi_select",
+          "label": {
+            "en": "Method",
+            "fr": "Méthode",
+            "de": "Methode",
+            "es": "Método"
+          },
+          "options": [
+            {
+              "value": "code",
+              "label": {
+                "en": "Code",
+                "fr": "Code",
+                "de": "Code",
+                "es": "Código"
+              }
+            },
+            {
+              "value": "tag",
+              "label": {
+                "en": "Proximity tag",
+                "fr": "Badge",
+                "de": "Proximity-Tag",
+                "es": "Llave de proximidad"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "user",
+          "type": "number",
+          "label": {
+            "en": "User number",
+            "fr": "Numéro d'utilisateur",
+            "de": "Benutzernummer",
+            "es": "Número de usuario"
+          }
+        },
+        {
+          "key": "method",
+          "type": "string",
+          "label": {
+            "en": "Method",
+            "fr": "Méthode",
+            "de": "Methode",
+            "es": "Método"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Texecom panel connection changed",
+        "fr": "Connexion à la centrale Texecom modifiée",
+        "de": "Verbindung zur Texecom-Zentrale geändert",
+        "es": "Conexión con la central Texecom cambiada"
+      },
+      "description": {
+        "en": "The link to the panel is lost or restored.",
+        "fr": "La liaison avec la centrale est perdue ou rétablie.",
+        "de": "Die Verbindung zur Zentrale geht verloren oder wird wiederhergestellt.",
+        "es": "La conexión con la central se pierde o se restablece."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "multi_select",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "options": [
+            {
+              "value": "disconnected",
+              "label": {
+                "en": "Lost",
+                "fr": "Perdue",
+                "de": "Verloren",
+                "es": "Perdida"
+              }
+            },
+            {
+              "value": "connected",
+              "label": {
+                "en": "Restored",
+                "fr": "Rétablie",
+                "de": "Wiederhergestellt",
+                "es": "Restablecida"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection state",
+            "fr": "État de la connexion",
+            "de": "Verbindungszustand",
+            "es": "Estado de la conexión"
+          }
+        },
+        {
+          "key": "host",
+          "type": "string",
+          "label": {
+            "en": "Module address",
+            "fr": "Adresse du module",
+            "de": "Adresse des Moduls",
+            "es": "Dirección del módulo"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Refresh the Texecom panel",
+        "fr": "Actualiser la centrale Texecom",
+        "de": "Texecom-Zentrale aktualisieren",
+        "es": "Actualizar la central Texecom"
+      },
+      "description": {
+        "en": "Asks the panel for the state of its areas and returns it to the scene.",
+        "fr": "Demande l'état des secteurs à la centrale et le transmet à la scène.",
+        "de": "Fragt die Zentrale nach dem Zustand ihrer Bereiche und gibt ihn an die Szene weiter.",
+        "es": "Pide a la central el estado de sus áreas y lo devuelve a la escena."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "area",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Area",
+            "fr": "Secteur",
+            "de": "Bereich",
+            "es": "Área"
+          },
+          "description": {
+            "en": "Optional: an area whose status to return in \"Area status\".",
+            "fr": "Facultatif : un secteur dont renvoyer le statut dans « Statut du secteur ».",
+            "de": "Optional: ein Bereich, dessen Status in „Bereichsstatus“ zurückgegeben wird.",
+            "es": "Opcional: un área cuyo estado devolver en «Estado del área»."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "connected",
+          "type": "boolean",
+          "label": {
+            "en": "Panel answered",
+            "fr": "Centrale a répondu",
+            "de": "Zentrale hat geantwortet",
+            "es": "Central respondió"
+          }
+        },
+        {
+          "key": "armed_count",
+          "type": "number",
+          "label": {
+            "en": "Number of armed areas",
+            "fr": "Nombre de secteurs armés",
+            "de": "Anzahl scharfer Bereiche",
+            "es": "Número de áreas armadas"
+          }
+        },
+        {
+          "key": "armed_areas",
+          "type": "string",
+          "label": {
+            "en": "Armed areas",
+            "fr": "Secteurs armés",
+            "de": "Scharfe Bereiche",
+            "es": "Áreas armadas"
+          }
+        },
+        {
+          "key": "alarm",
+          "type": "boolean",
+          "label": {
+            "en": "Alarm in progress",
+            "fr": "Alarme en cours",
+            "de": "Alarm aktiv",
+            "es": "Alarma en curso"
+          }
+        },
+        {
+          "key": "alarm_areas",
+          "type": "string",
+          "label": {
+            "en": "Areas in alarm",
+            "fr": "Secteurs en alarme",
+            "de": "Bereiche im Alarm",
+            "es": "Áreas en alarma"
+          }
+        },
+        {
+          "key": "area_status",
+          "type": "string",
+          "label": {
+            "en": "Area status",
+            "fr": "Statut du secteur",
+            "de": "Bereichsstatus",
+            "es": "Estado del área"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "alarm_panel",
+      "label": {
+        "en": "Texecom panel",
+        "fr": "Centrale Texecom",
+        "de": "Texecom-Zentrale",
+        "es": "Central Texecom"
+      },
+      "description": {
+        "en": "Connection, status of each area, active zones and a refresh button.",
+        "fr": "Connexion, statut de chaque secteur, zones actives et bouton d'actualisation.",
+        "de": "Verbindung, Status jedes Bereichs, aktive Zonen und eine Schaltfläche zum Aktualisieren.",
+        "es": "Conexión, estado de cada área, zonas activas y un botón para actualizar."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 15
+    }
   ]
 }

@@ -10,6 +10,17 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Scene triggers: area status changed, alarm triggered, zone changed (active, back to rest, tamper), code or tag used on a keypad, panel connection lost or restored — with filters and scene variables.
+- "Refresh the Texecom panel" scene action: asks the panel for its areas and returns the armed areas, the alarm and the status of a chosen area to the scene.
+- "Texecom panel" dashboard widget: connection, status of each area, active zones and tampers, and a Refresh button.
+- German and Spanish translations of the connection status and action messages.
+
+### Changed
+
+- `SECURITY.md` now names the Texecom integration and links to the Security tab of the repository.
+
 ## [1.2.0] - 2026-11-29
 
 - Maintenance release, no functional change.
