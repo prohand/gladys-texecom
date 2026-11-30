@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-30
+
 ### Added
 
 - Scene triggers: area status changed, alarm triggered, zone changed (active, back to rest, tamper), code or tag used on a keypad, panel connection lost or restored — with filters and scene variables.
@@ -44,6 +46,7 @@ the notes of the version's GitHub Release.
 
 - The example devices, weather provider, scene action, scene trigger and dashboard widget of the template.
 
-[Unreleased]: https://github.com/prohand/gladys-texecom/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-texecom/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/prohand/gladys-texecom/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/prohand/gladys-texecom/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/prohand/gladys-texecom/releases/tag/v1.1.0
