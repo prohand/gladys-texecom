@@ -34,6 +34,28 @@ Open the **Discovery** tab and add the devices:
 
 Every value is read-only and updated as soon as the panel reports a change: use them in your scenes ("when the House area goes into alarm, turn on all the lights"). A zone shows its first value at its first change after the connection.
 
+## Scenes and dashboards
+
+### Scene triggers
+
+In the scene editor, the integration adds five triggers. Every filter is optional: left empty, it matches everything.
+
+- **Texecom area status changed**: an area is armed, disarmed, enters its exit or entry delay, or goes into alarm. Filters: the area, the new status (`disarmed`, `arming`, `armed`, `entry`, `alarm`). Variables: area name and number, new and previous status, number of the user who armed or disarmed.
+- **Texecom alarm triggered**: an area goes into intruder alarm. Filter: the area. Variables: area name and number.
+- **Texecom zone changed**: a zone becomes active, returns to rest or reports a tamper. Filters: the zone, the new state (`secure`, `active`, `tamper`). Variables: zone name, number and detector type, new and previous state.
+- **Texecom code or tag used**: a user is identified on a keypad. Filters: the user number, the method (code or tag). Variables: user number, method.
+- **Texecom panel connection changed**: the link to the panel is lost or restored. Filter: lost or restored. Variables: connection state, module address.
+
+The status the panel reports right after a connection fires nothing: only real changes do.
+
+### Scene action
+
+**Refresh the Texecom panel** asks the panel for the state of its areas and passes it on to the next actions: _Panel answered_, _Number of armed areas_, _Armed areas_, _Alarm in progress_, _Areas in alarm_ and, if you picked an area, _Area status_. A panel that does not answer does not fail the scene: test _Panel answered_.
+
+### Dashboard widget
+
+The **Texecom panel** widget shows the connection, the status of each area, the number of armed areas, active zones and tampers, the names of the active zones, and a **Refresh** button that asks the panel for its areas again.
+
 ## Limits
 
 - Monitoring only: arming and disarming from Gladys is not supported (same as the Home Assistant integration).

@@ -4,6 +4,8 @@ import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { TexecomClient } from '../src/client.js';
 import { normalizeConfig } from '../src/config.js';
 import { createPanel, TEST_ANSWER_TIMEOUT_MS, TEST_CONNECT_TIMEOUT_MS } from '../src/panel.js';
+import { SCENE_ACTIONS, SCENE_TRIGGERS } from '../src/scenes.js';
+import { WIDGET_KEY } from '../src/widget.js';
 import { fakeConnector, flush } from './helpers.js';
 
 const CONFIG = {
@@ -192,4 +194,203 @@ test('stop() closes the panel link', async () => {
   await flush();
   assert.ok(connector.last().destroyed);
   assert.equal(panel.connected, false);
+});
+
+// --- Scenes and dashboard ------------------------------------------------------
+
+// Registers the scene and widget handlers like index.js does.
+function setupWithHandlers() {
+  const context = setup();
+  const { gladys, panel } = context;
+  gladys.onSceneAction(SCENE_ACTIONS.REFRESH_STATUS, (fields) => panel.refreshStatus(fields));
+  gladys.onWidgetGet(WIDGET_KEY, ({ language }) => panel.widgetContent(language));
+  gladys.onWidgetAction(WIDGET_KEY, () => panel.refreshFromWidget());
+  return context;
+}
+
+test('panel events fire the scene triggers and nudge the widget', async () => {
+  const { gladys, connector, panel } = setup();
+  await panel.configure(normalizeConfig(CONFIG));
+  const socket = connector.last();
+  socket.accept();
+  socket.receive('"N\r\n');
+  await panel.idle();
+  assert.deepEqual(gladys.fake.sceneEvents, [], 'the startup state fires nothing');
+  const refreshes = gladys.fake.widgetRefreshes.length;
+
+  socket.receive('"Z0021\r\n"A0012\r\n"L001\r\n"U0012\r\n');
+  await panel.idle();
+  assert.deepEqual(
+    gladys.fake.sceneEvents.map((event) => event.key),
+    [
+      SCENE_TRIGGERS.ZONE_CHANGED,
+      SCENE_TRIGGERS.AREA_STATUS_CHANGED,
+      SCENE_TRIGGERS.AREA_STATUS_CHANGED,
+      SCENE_TRIGGERS.ALARM_TRIGGERED,
+      SCENE_TRIGGERS.USER_IDENTIFIED,
+    ],
+  );
+  assert.equal(gladys.fake.sceneEvents[0].data.zone_name, 'Hall');
+  assert.equal(gladys.fake.sceneEvents[3].data.area, 'ext:test-integration:area:1');
+  assert.ok(gladys.fake.widgetRefreshes.length > refreshes);
+  assert.ok(gladys.fake.widgetRefreshes.every((key) => key === WIDGET_KEY));
+  panel.stop();
+});
+
+test('a lost and restored link fires one event per transition', async () => {
+  const { gladys, connector, clients, panel } = setup();
+  await panel.configure(normalizeConfig(CONFIG));
+  connector.last().accept();
+  await panel.idle();
+  assert.deepEqual(gladys.fake.sceneEvents, [], 'the first connection is no news');
+
+  connector.last().destroy();
+  await flush();
+  await panel.idle();
+  // A failed reconnection reports "disconnected" again.
+  clients[0].emit('disconnected');
+  await panel.idle();
+  clients[0].emit('connected');
+  await panel.idle();
+  assert.deepEqual(
+    gladys.fake.sceneEvents.map((event) => event.data),
+    [
+      { state: 'disconnected', host: '192.168.1.50' },
+      { state: 'connected', host: '192.168.1.50' },
+    ],
+  );
+  assert.ok(
+    gladys.fake.sceneEvents.every((event) => event.key === SCENE_TRIGGERS.CONNECTION_CHANGED),
+  );
+  panel.stop();
+});
+
+test('a scene event failure does not stop the next events', async (t) => {
+  const { gladys, connector, panel } = setup();
+  await panel.configure(normalizeConfig(CONFIG));
+  const socket = connector.last();
+  socket.accept();
+  const original = gladys.publishSceneEvent.bind(gladys);
+  const mock = t.mock.method(gladys, 'publishSceneEvent', async () => {
+    throw new Error('429');
+  });
+  socket.receive('"Z0021\r\n');
+  await panel.idle();
+  mock.mock.mockImplementation(original);
+  socket.receive('"Z0020\r\n');
+  await panel.idle();
+  assert.equal(gladys.fake.sceneEvents.length, 1);
+  assert.equal(gladys.fake.sceneEvents[0].data.status, 'secure');
+  panel.stop();
+});
+
+test('the refresh_status scene action asks the panel and returns the outputs', async () => {
+  const { gladys, connector, panel } = setupWithHandlers();
+  await panel.configure(normalizeConfig({ ...CONFIG, areas: '1:House, 2:Garage' }));
+  const socket = connector.last();
+  socket.accept();
+  socket.receive('"L001\r\n');
+  await panel.idle();
+  const pending = gladys.fake.sceneAction(SCENE_ACTIONS.REFRESH_STATUS, {
+    area: 'ext:test-integration:area:2',
+  });
+  await flush();
+  assert.equal(socket.written.at(-1), 'ASTATUS\r\n');
+  socket.receive('"YY\r\n');
+  const ack = await pending;
+  assert.equal(ack.success, true);
+  assert.deepEqual(ack.data.outputs, {
+    connected: true,
+    armed_count: 2,
+    armed_areas: 'House, Garage',
+    alarm: true,
+    alarm_areas: 'House',
+    area_status: 'armed',
+  });
+  panel.stop();
+});
+
+test('refresh_status reports a panel that does not answer, without failing', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const { gladys, panel } = setupWithHandlers();
+  await panel.configure(normalizeConfig(CONFIG));
+  const ack = await gladys.fake.sceneAction(SCENE_ACTIONS.REFRESH_STATUS, {});
+  assert.equal(ack.success, true);
+  assert.equal(ack.data.outputs.connected, false);
+  assert.equal(ack.data.outputs.area_status, '');
+  panel.stop();
+});
+
+test('refresh_status fails on an unknown area or without configuration', async () => {
+  const { gladys, connector, panel } = setupWithHandlers();
+  await panel.configure(normalizeConfig({}));
+  const unconfigured = await gladys.fake.sceneAction(SCENE_ACTIONS.REFRESH_STATUS, {});
+  assert.equal(unconfigured.success, false);
+  assert.match(unconfigured.error, /IP address/);
+
+  await panel.configure(normalizeConfig(CONFIG));
+  const socket = connector.last();
+  socket.accept();
+  const pending = gladys.fake.sceneAction(SCENE_ACTIONS.REFRESH_STATUS, {
+    area: 'ext:test-integration:zone:1',
+  });
+  await flush();
+  socket.receive('"N\r\n');
+  const ack = await pending;
+  assert.equal(ack.success, false);
+  assert.match(ack.error, /not an area/);
+  panel.stop();
+});
+
+test('the widget is filled from what the panel reported', async () => {
+  const { gladys, connector, panel } = setupWithHandlers();
+  await panel.configure(normalizeConfig(CONFIG));
+  const socket = connector.last();
+  socket.accept();
+  socket.receive('"Z0011\r\n"A0012\r\n');
+  await panel.idle();
+  const ack = await gladys.fake.widgetGet(WIDGET_KEY, { language: 'fr' });
+  assert.equal(ack.success, true);
+  const { components } = ack.data.content;
+  const status = components.find((c) => c.type === 'status');
+  assert.deepEqual(
+    status.items.map((item) => [item.label, item.value]),
+    [
+      ['Centrale', 'Connectée'],
+      ['House', 'Armé'],
+    ],
+  );
+  const body = components.find((c) => c.type === 'text');
+  assert.equal(body.text, 'Actives : Front door');
+  panel.stop();
+});
+
+test('the widget refresh button asks the panel and answers with a toast', async () => {
+  const { gladys, connector, panel } = setupWithHandlers();
+  await panel.configure(normalizeConfig(CONFIG));
+  const socket = connector.last();
+  socket.accept();
+  const pending = gladys.fake.widgetAction(WIDGET_KEY, 'refresh');
+  await flush();
+  assert.equal(socket.written.at(-1), 'ASTATUS\r\n');
+  socket.receive('"Y\r\n');
+  const ack = await pending;
+  assert.equal(ack.success, true);
+  assert.equal(ack.data.message.en, 'Area statuses refreshed.');
+  assert.ok(ack.data.message.es);
+  panel.stop();
+});
+
+test('panel messages exist in English, French, German and Spanish', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const { gladys, panel } = setup();
+  await panel.configure(normalizeConfig({}));
+  await panel.configure(normalizeConfig(CONFIG));
+  const pending = panel.testConnection();
+  t.mock.timers.tick(TEST_CONNECT_TIMEOUT_MS);
+  const messages = [...gladys.fake.connectionStatuses.map((s) => s.message), await pending];
+  for (const message of messages.filter(Boolean)) {
+    assert.deepEqual(Object.keys(message).sort(), ['de', 'en', 'es', 'fr']);
+  }
+  panel.stop();
 });

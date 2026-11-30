@@ -8,6 +8,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { DEFAULT_CONFIG, ZONE_TYPES } from '../src/config.js';
+import { AREA_STATUS } from '../src/devices/index.js';
+import {
+  CONNECTION_STATES,
+  SCENE_ACTIONS,
+  SCENE_TRIGGERS,
+  ZONE_STATUS_CODES,
+} from '../src/scenes.js';
+import { WIDGET_KEY } from '../src/widget.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -87,12 +95,82 @@ test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.
   }
 });
 
-test('the manifest declares no scene or widget surface the code does not serve', () => {
-  // The integration monitors devices only: a declared scene action or widget
-  // without a handler would time out in the Gladys UI.
-  for (const field of CAPABILITY_FIELDS) {
-    assert.equal(manifest[field], undefined, `${field} is declared but not handled`);
+test('every scene trigger is fired by the code, and vice versa', async () => {
+  assert.deepEqual(keysOf(manifest.scene_triggers).sort(), Object.values(SCENE_TRIGGERS).sort());
+  const scenes = await readFile(new URL('../src/scenes.js', import.meta.url), 'utf8');
+  const panel = await readFile(new URL('../src/panel.js', import.meta.url), 'utf8');
+  assert.ok(panel.includes('gladys.publishSceneEvent('), 'src/panel.js fires the scene events');
+  for (const name of Object.keys(SCENE_TRIGGERS)) {
+    assert.ok(scenes.includes(`SCENE_TRIGGERS.${name}`), `src/scenes.js builds ${name}`);
   }
+});
+
+test('every scene action has a registered handler, and vice versa', async () => {
+  assert.deepEqual(keysOf(manifest.scene_actions).sort(), Object.values(SCENE_ACTIONS).sort());
+  const index = await readFile(new URL('../index.js', import.meta.url), 'utf8');
+  for (const name of Object.keys(SCENE_ACTIONS)) {
+    assert.ok(
+      index.includes(`gladys.onSceneAction(SCENE_ACTIONS.${name}`),
+      `index.js registers ${name}`,
+    );
+  }
+});
+
+test('the widget has its content and action handlers', async () => {
+  assert.deepEqual(keysOf(manifest.widgets), [WIDGET_KEY]);
+  const index = await readFile(new URL('../index.js', import.meta.url), 'utf8');
+  assert.ok(index.includes('gladys.onWidgetGet(WIDGET_KEY'), 'index.js serves the content');
+  assert.ok(index.includes('gladys.onWidgetAction(WIDGET_KEY'), 'index.js serves the buttons');
+});
+
+test('the scene filters offer exactly the values the events carry', () => {
+  const optionsOf = (triggerKey, fieldKey) =>
+    manifest.scene_triggers
+      .find((trigger) => trigger.key === triggerKey)
+      .fields.find((field) => field.key === fieldKey)
+      .options.map((option) => option.value)
+      .sort();
+  assert.deepEqual(
+    optionsOf(SCENE_TRIGGERS.AREA_STATUS_CHANGED, 'status'),
+    Object.values(AREA_STATUS).sort(),
+  );
+  assert.deepEqual(
+    optionsOf(SCENE_TRIGGERS.ZONE_CHANGED, 'status'),
+    Object.values(ZONE_STATUS_CODES).sort(),
+  );
+  assert.deepEqual(
+    optionsOf(SCENE_TRIGGERS.CONNECTION_CHANGED, 'state'),
+    Object.values(CONNECTION_STATES).sort(),
+  );
+  assert.deepEqual(optionsOf(SCENE_TRIGGERS.USER_IDENTIFIED, 'method'), ['code', 'tag']);
+});
+
+test('every multi-language text of the manifest exists in English, French, German and Spanish', () => {
+  // Walks the whole manifest: labels, descriptions, placeholders, options,
+  // sections, triggers, actions, widgets.
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((item, index) => walk(item, `${path}[${index}]`));
+      return;
+    }
+    if (node === null || typeof node !== 'object') {
+      return;
+    }
+    if (typeof node.en === 'string') {
+      for (const lang of ['en', 'fr', 'de', 'es']) {
+        if (typeof node[lang] !== 'string' || node[lang].trim() === '') {
+          missing.push(`${path}.${lang}`);
+        }
+      }
+      return;
+    }
+    for (const [key, value] of Object.entries(node)) {
+      walk(value, path ? `${path}.${key}` : key);
+    }
+  };
+  walk(manifest, '');
+  assert.deepEqual(missing, []);
 });
 
 test('config_schema defaults stay consistent with DEFAULT_CONFIG', () => {
@@ -192,7 +270,14 @@ test('the zones field documents every detector type the code knows', () => {
 });
 
 test('the integration is local only', () => {
+  // The panel is reached on the home network (ComIP / SmartCom): no cloud,
+  // hence no "prefer the local connection" choice to read.
   assert.deepEqual(manifest.transports, ['local']);
+});
+
+test('the integration works in every country', () => {
+  // Texecom panels are sold worldwide and the link is local: no `countries`.
+  assert.equal(manifest.countries, undefined);
 });
 
 test('the catalog description exists in English, French, German and Spanish', () => {

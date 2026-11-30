@@ -34,6 +34,28 @@ Die Zentrale sendet nur Nummern: Gladys zeigt die hier eingetragenen Namen und T
 
 Alle Werte sind schreibgeschützt und werden aktualisiert, sobald die Zentrale eine Änderung meldet: Nutzen Sie sie in Ihren Szenen. Eine Zone zeigt ihren ersten Wert bei ihrer ersten Änderung nach dem Verbindungsaufbau.
 
+## Szenen und Dashboards
+
+### Szenenauslöser
+
+Im Szeneneditor fügt die Integration fünf Auslöser hinzu. Jeder Filter ist optional: Leer gelassen, passt er auf alles.
+
+- **Texecom-Bereichsstatus geändert**: Ein Bereich wird scharf- oder unscharfgeschaltet, startet eine Aus- oder Eingangsverzögerung oder löst Alarm aus. Filter: der Bereich, der neue Status (`disarmed`, `arming`, `armed`, `entry`, `alarm`). Variablen: Name und Nummer des Bereichs, neuer und vorheriger Status, Nummer des Benutzers, der scharf- oder unscharfgeschaltet hat.
+- **Texecom-Alarm ausgelöst**: Ein Bereich löst Einbruchalarm aus. Filter: der Bereich. Variablen: Name und Nummer des Bereichs.
+- **Texecom-Zone geändert**: Eine Zone wird aktiv, kehrt in Ruhe zurück oder meldet Sabotage. Filter: die Zone, der neue Zustand (`secure`, `active`, `tamper`). Variablen: Name, Nummer und Meldertyp der Zone, neuer und vorheriger Zustand.
+- **Texecom-Code oder -Tag benutzt**: Ein Benutzer meldet sich an einem Bedienteil an. Filter: die Benutzernummer, die Methode (Code oder Tag). Variablen: Benutzernummer, Methode.
+- **Verbindung zur Texecom-Zentrale geändert**: Die Verbindung zur Zentrale geht verloren oder wird wiederhergestellt. Filter: verloren oder wiederhergestellt. Variablen: Verbindungszustand, Adresse des Moduls.
+
+Der Zustand, den die Zentrale direkt nach einer Verbindung meldet, löst nichts aus: Nur echte Änderungen tun das.
+
+### Szenenaktion
+
+**Texecom-Zentrale aktualisieren** fragt die Zentrale nach dem Zustand ihrer Bereiche und gibt ihn an die folgenden Aktionen weiter: _Zentrale hat geantwortet_, _Anzahl scharfer Bereiche_, _Scharfe Bereiche_, _Alarm aktiv_, _Bereiche im Alarm_ und, wenn Sie einen Bereich gewählt haben, _Bereichsstatus_. Eine Zentrale, die nicht antwortet, lässt die Szene nicht scheitern: Prüfen Sie _Zentrale hat geantwortet_.
+
+### Dashboard-Widget
+
+Das Widget **Texecom-Zentrale** zeigt die Verbindung, den Status jedes Bereichs, die Anzahl scharfer Bereiche, aktiver Zonen und Sabotagen, die Namen der aktiven Zonen und eine Schaltfläche **Aktualisieren**, die die Bereiche erneut bei der Zentrale abfragt.
+
 ## Grenzen
 
 - Nur Überwachung: Scharf- und Unscharfschalten aus Gladys wird nicht unterstützt (wie bei der Home-Assistant-Integration).

@@ -34,6 +34,28 @@ Abra la pestaña **Descubrimiento** y añada los dispositivos:
 
 Todos los valores son de solo lectura y se actualizan en cuanto la central informa de un cambio: úselos en sus escenas. Una zona muestra su primer valor en su primer cambio tras la conexión.
 
+## Escenas y paneles
+
+### Disparadores de escena
+
+En el editor de escenas, la integración añade cinco disparadores. Cada filtro es opcional: si se deja vacío, acepta todo.
+
+- **Estado de un área Texecom cambiado**: un área se arma, se desarma, entra en retardo de salida o de entrada, o pasa a alarma. Filtros: el área, el nuevo estado (`disarmed`, `arming`, `armed`, `entry`, `alarm`). Variables: nombre y número del área, estado nuevo y anterior, número del usuario que armó o desarmó.
+- **Alarma Texecom disparada**: un área pasa a alarma de intrusión. Filtro: el área. Variables: nombre y número del área.
+- **Zona Texecom cambiada**: una zona se activa, vuelve al reposo o señala un sabotaje. Filtros: la zona, el nuevo estado (`secure`, `active`, `tamper`). Variables: nombre, número y tipo de detector de la zona, estado nuevo y anterior.
+- **Código o llave Texecom usados**: un usuario se identifica en un teclado. Filtros: el número de usuario, el método (código o llave). Variables: número de usuario, método.
+- **Conexión con la central Texecom cambiada**: la conexión con la central se pierde o se restablece. Filtro: perdida o restablecida. Variables: estado de la conexión, dirección del módulo.
+
+El estado que la central anuncia justo después de una conexión no dispara nada: solo lo hacen los cambios reales.
+
+### Acción de escena
+
+**Actualizar la central Texecom** pide a la central el estado de sus áreas y lo pasa a las acciones siguientes: _Central respondió_, _Número de áreas armadas_, _Áreas armadas_, _Alarma en curso_, _Áreas en alarma_ y, si ha elegido un área, _Estado del área_. Una central que no responde no hace fallar la escena: compruebe _Central respondió_.
+
+### Widget del panel
+
+El widget **Central Texecom** muestra la conexión, el estado de cada área, el número de áreas armadas, de zonas activas y de sabotajes, los nombres de las zonas activas y un botón **Actualizar** que vuelve a pedir el estado de las áreas a la central.
+
 ## Límites
 
 - Solo supervisión: armar y desarmar desde Gladys no está soportado (igual que la integración de Home Assistant).

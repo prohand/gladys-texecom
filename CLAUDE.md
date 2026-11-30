@@ -35,7 +35,9 @@ index.js                          SDK wiring only: handlers registered before co
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults), zones/areas list parsing
 src/protocol.js                   Texecom Crestron protocol: line decoding, commands
 src/client.js                     TCP client of the ComIP/SmartCom: lines, keepalive, reconnection
-src/panel.js                      panel link: messages -> Gladys states, connection status, test action
+src/panel.js                      panel link: messages -> states and scene events, connection status, actions
+src/scenes.js                     scene trigger / action keys, panel message -> scene events
+src/widget.js                     dashboard widget `alarm_panel`: content built from a panel snapshot
 src/devices/index.js              registry: discovery payload + panel message -> states
 src/devices/zone.js, area.js      one device type per file
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
